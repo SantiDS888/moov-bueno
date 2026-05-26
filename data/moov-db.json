@@ -1,0 +1,43 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nombre": "paulina",
+      "email": "paulina@moov.local",
+      "role": "admin",
+      "settings": {
+        "theme": "light",
+        "fontScale": 100,
+        "brightness": 100,
+        "motion": true
+      },
+      "created_at": "2026-05-26T01:25:28.930Z",
+      "password_hash": "pbkdf2$cZXvt-EDa-RCZnkAMy1IIQ$7S4AUwFwPkiatcsyhqyPZXmcy2MzbvOHJRYXvKJlebc"
+    }
+  ],
+  "user_data": {
+    "1": {
+      "alumnos": [],
+      "instructores": [],
+      "clases": [],
+      "reservas": [],
+      "pagos": [],
+      "settings": {
+        "estudio": "Moov",
+        "zona_horaria": "America/Mexico_City",
+        "tipos_clase": [
+          "tela",
+          "aro",
+          "pole",
+          "flexibilidad",
+          "acondicionamiento"
+        ],
+        "niveles": [
+          "principiante",
+          "intermedio",
+          "avanzado"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "moov-dance-studio",
+  "version": "1.0.0",
+  "description": "Sistema de gestion para estudios de danza aerea: agenda, alumnos, pagos, clases y reservas.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "backup": "node scripts/backup-database.js"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  },
+  "keywords": [
+    "danza",
+    "agenda",
+    "reservas",
+    "pagos",
+    "membresias"
+  ],
+  "author": "",
+  "license": "MIT"
+}

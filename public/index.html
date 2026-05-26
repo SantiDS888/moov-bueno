@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moov | Gestion de estudio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen" id="auth-screen">
+      <div class="auth-card">
+        <img src="/moov.png" alt="Moov Aerial Studio" class="auth-logo" />
+        <p class="eyebrow">Moov Aerial Studio</p>
+        <h1>Sistema MOOV</h1>
+        <p class="auth-copy">Gestiona alumnos, clases, pagos y reservas desde una cuenta segura.</p>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" type="button" data-auth-tab="login">Entrar</button>
+          <button class="auth-tab" type="button" data-auth-tab="register">Crear cuenta</button>
+        </div>
+
+        <form class="auth-form active" id="login-form">
+          <label>Correo <input name="email" type="email" required /></label>
+          <label>Contrasena <input name="password" type="password" required /></label>
+          <button type="submit">Entrar</button>
+        </form>
+
+        <form class="auth-form" id="register-form">
+          <label>Nombre <input name="nombre" required /></label>
+          <label>Correo <input name="email" type="email" required /></label>
+          <label>Contrasena <input name="password" type="password" minlength="8" required /></label>
+          <button type="submit">Crear cuenta</button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="sidebar hidden" id="sidebar">
+      <div class="brand">
+        <img src="/moov.png" alt="Moov Aerial Studio" class="brand-logo" />
+        <div>
+          <strong>Moov</strong>
+          <small>Aerial Studio</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="alumnos">Alumnos</button>
+        <button class="nav-item" data-view="clases">Clases</button>
+        <button class="nav-item" data-view="instructores">Instructores</button>
+        <button class="nav-item" data-view="pagos">Pagos</button>
+        <button class="nav-item" data-view="reservas">Reservas</button>
+        <button class="nav-item" data-view="reportes">Reportes</button>
+        <button class="nav-item" data-view="configuracion">Configuracion</button>
+      </nav>
+    </aside>
+
+    <main class="app-shell hidden" id="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Moov Aerial Studio</p>
+          <h1 id="view-title">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="status-pill" id="connection-status">Conectando...</div>
+          <button class="ghost-button" type="button" id="logout-button">Salir</button>
+        </div>
+      </header>
+
+      <section id="alert" class="alert hidden"></section>
+
+      <section id="dashboard" class="view active">
+        <div class="metrics">
+          <article class="metric">
+            <span>Clases de hoy</span>
+            <strong id="metric-clases">0</strong>
+          </article>
+          <article class="metric">
+            <span>Cupos llenos</span>
+            <strong id="metric-cupos">0</strong>
+          </article>
+          <article class="metric">
+            <span>Ingresos del mes</span>
+            <strong id="metric-ingresos">$0</strong>
+          </article>
+          <article class="metric">
+            <span>Alumnos activos</span>
+            <strong id="metric-alumnos">0</strong>
+          </article>
+        </div>
+        <div class="section-head">
+          <h2>Agenda de hoy</h2>
+        </div>
+        <div id="today-classes" class="class-grid"></div>
+      </section>
+
+      <section id="alumnos" class="view">
+        <form class="form-panel" id="alumno-form">
+          <h2>Nuevo alumno</h2>
+          <input name="id" type="hidden" />
+          <label>Nombre <input name="nombre" required /></label>
+          <label>Telefono <input name="telefono" required /></label>
+          <label>Nivel
+            <select name="nivel">
+              <option value="principiante">Principiante</option>
+              <option value="intermedio">Intermedio</option>
+              <option value="avanzado">Avanzado</option>
+            </select>
+          </label>
+          <label>Estado
+            <select name="activo">
+              <option value="true">Activo</option>
+              <option value="false">Inactivo</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button type="submit">Registrar alumno</button>
+            <button class="secondary-button hidden" type="button" data-cancel-edit="alumno-form">Cancelar</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nombre</th><th>Telefono</th><th>Nivel</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="alumnos-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="clases" class="view">
+        <form class="form-panel" id="clase-form">
+          <h2>Crear clase</h2>
+          <input name="id" type="hidden" />
+          <label>Nombre <input name="nombre" placeholder="Aro intermedio" required /></label>
+          <label>Tipo
+            <select name="tipo">
+              <option value="tela">Tela</option>
+              <option value="aro">Aro</option>
+              <option value="pole">Pole</option>
+              <option value="flexibilidad">Flexibilidad</option>
+              <option value="acondicionamiento">Acondicionamiento</option>
+            </select>
+          </label>
+          <label>Fecha <input name="fecha" type="date" required /></label>
+          <label>Hora <input name="hora" type="time" required /></label>
+          <label>Instructor <select name="instructor_id" id="clase-instructor" required></select></label>
+          <label>Cupo maximo <input name="cupo_maximo" type="number" min="1" value="8" required /></label>
+          <label>Estado
+            <select name="estado">
+              <option value="programada">Programada</option>
+              <option value="cancelada">Cancelada</option>
+              <option value="finalizada">Finalizada</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button type="submit">Crear clase</button>
+            <button class="secondary-button hidden" type="button" data-cancel-edit="clase-form">Cancelar</button>
+          </div>
+        </form>
+        <div id="classes-list" class="class-grid"></div>
+      </section>
+
+      <section id="instructores" class="view">
+        <form class="form-panel" id="instructor-form">
+          <h2>Nuevo instructor</h2>
+          <input name="id" type="hidden" />
+          <label>Nombre <input name="nombre" required /></label>
+          <label>Especialidad <input name="especialidad" placeholder="Tela y acondicionamiento" required /></label>
+          <div class="form-actions">
+            <button type="submit">Guardar instructor</button>
+            <button class="secondary-button hidden" type="button" data-cancel-edit="instructor-form">Cancelar</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nombre</th><th>Especialidad</th><th>Acciones</th></tr></thead>
+            <tbody id="instructores-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="pagos" class="view">
+        <form class="form-panel" id="pago-form">
+          <h2>Registrar pago</h2>
+          <input name="id" type="hidden" />
+          <label>Alumno <select name="alumno_id" id="pago-alumno" required></select></label>
+          <label>Tipo
+            <select name="tipo" id="pago-tipo">
+              <option value="clase">Clase suelta</option>
+              <option value="paquete">Paquete 8 clases</option>
+              <option value="mensualidad">Mensualidad</option>
+          </select>
+          </label>
+          <label>Monto <input name="monto" type="number" min="0" value="1200" required /></label>
+          <label>Clases disponibles <input name="clases_disponibles" type="number" min="1" value="8" required /></label>
+          <label>Estado
+            <select name="estado">
+              <option value="activo">Activo</option>
+              <option value="agotado">Agotado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button type="submit">Registrar pago</button>
+            <button class="secondary-button hidden" type="button" data-cancel-edit="pago-form">Cancelar</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Alumno</th><th>Tipo</th><th>Monto</th><th>Clases</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="pagos-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="reservas" class="view">
+        <form class="form-panel" id="reserva-form">
+          <h2>Nueva reserva</h2>
+          <input name="id" type="hidden" />
+          <label>Alumno <select name="alumno_id" id="reserva-alumno" required></select></label>
+          <label>Clase <select name="clase_id" id="reserva-clase" required></select></label>
+          <label>Estado
+            <select name="estado">
+              <option value="reservado">Reservado</option>
+              <option value="asistio">Asistio</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button type="submit">Reservar clase</button>
+            <button class="secondary-button hidden" type="button" data-cancel-edit="reserva-form">Cancelar</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Alumno</th><th>Clase</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="reservas-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="reportes" class="view">
+        <div class="empty-state">
+          <h2>Reportes</h2>
+          <p>Cuando cargues datos, aqui se podran ver ingresos por periodo, asistencia y ocupacion por clase.</p>
+        </div>
+      </section>
+
+      <section id="configuracion" class="view">
+        <form class="form-panel settings-panel" id="settings-form">
+          <h2>Configuracion</h2>
+          <label>Tema
+            <select name="theme">
+              <option value="light">Claro</option>
+              <option value="dark">Oscuro</option>
+            </select>
+          </label>
+          <label>Brillo
+            <input name="brightness" type="range" min="80" max="115" value="100" />
+          </label>
+          <label>Tamano de letra
+            <input name="fontScale" type="range" min="90" max="120" value="100" />
+          </label>
+          <label>Animaciones
+            <select name="motion">
+              <option value="true">Activas</option>
+              <option value="false">Reducidas</option>
+            </select>
+          </label>
+          <button type="submit">Guardar apariencia</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: moov-saas
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_NAME
+        value: paulina
+      - key: ADMIN_EMAIL
+        value: paulina@moov.local
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: moov-postgres
+          property: connectionString
+
+databases:
+  - name: moov-postgres
+    databaseName: moov
+    user: moov
